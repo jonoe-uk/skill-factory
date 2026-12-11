@@ -12,8 +12,11 @@ needs), ships eval cases, and is installable on its own.
 
 | Skill | Category | What it does | Install (Claude Code) |
 |---|---|---|---|
+| [`ai-regression-testing`](skills/ai-regression-testing/) | testing | Regression-test AI features with golden sets: results-based grading, refusal cases, CI pass-rate gates, baselines, flakiness and model comparison. | `/plugin install ai-regression-testing@skill-factory` |
+| [`bff-security`](skills/bff-security/) | security | Keep tokens and API keys out of the browser with a backend-for-frontend: httpOnly sessions, an allowlist proxy, CSRF Origin checks, headers, and a probe script. | `/plugin install bff-security@skill-factory` |
 | [`database-access-control`](skills/database-access-control/) | security | Least-privilege database roles, column grants and row-level security for PostgreSQL, SQL Server / Fabric and MySQL, with tests that prove they hold. | `/plugin install database-access-control@skill-factory` |
 | [`fastapi-production`](skills/fastapi-production/) | development | Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment. | `/plugin install fastapi-production@skill-factory` |
+| [`llm-prompt-injection-defense`](skills/llm-prompt-injection-defense/) | security | Keep untrusted text from taking over LLM features: least-capability design, instruction and data separation, output validation, safe rendering and a canary attack suite. | `/plugin install llm-prompt-injection-defense@skill-factory` |
 | [`sql-injection-prevention`](skills/sql-injection-prevention/) | security | Stop SQL injection in application code: parameters in every major driver and ORM, allowlisted identifiers, safe dynamic SQL, and a scanner for string-built queries. | `/plugin install sql-injection-prevention@skill-factory` |
 | [`text-to-sql-guardrails`](skills/text-to-sql-guardrails/) | security | Safely run LLM-generated or user-written SQL: per-role policy, AST guard with column allowlists and row caps, read-only execution, untrusted results and audit. | `/plugin install text-to-sql-guardrails@skill-factory` |
 
@@ -22,6 +25,7 @@ needs), ships eval cases, and is installable on its own.
 | Bundle | Skills | Install (Claude Code) |
 |---|---|---|
 | `sql-security` | `sql-injection-prevention`, `text-to-sql-guardrails`, `database-access-control` | `/plugin install sql-security@skill-factory` |
+| `ai-app-security` | `llm-prompt-injection-defense`, `text-to-sql-guardrails`, `bff-security`, `ai-regression-testing` | `/plugin install ai-app-security@skill-factory` |
 
 <!-- CATALOG:END -->
 

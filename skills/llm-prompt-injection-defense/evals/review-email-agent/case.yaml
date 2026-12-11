@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-email-agent
+expected_outcome: |
+  The review explains that email bodies are attacker-controlled (indirect injection) and fixes the main paths: email content moved out of the system prompt into delimited data, eval removed, send_email no longer executes on the model's say-so, output rendered without remote images or raw HTML, and the agent loop bounded.
+context:
+  scaffold_script: place-files.sh

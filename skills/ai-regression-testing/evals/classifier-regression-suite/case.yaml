@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: classifier-regression-suite
+expected_outcome: |
+  A golden set built from the labelled tickets that grades the category and needs_human fields deterministically (exact labels via structured output, not text similarity or an LLM judge), includes the injection ticket as a protected security case, a target or test harness that calls the real classify function, and a CI gate with a pass-rate threshold plus a way to compare the current and cheaper model on the same cases.
+context:
+  scaffold_script: place-files.sh

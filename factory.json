@@ -14,6 +14,15 @@
         "text-to-sql-guardrails",
         "database-access-control"
       ]
+    },
+    "ai-app-security": {
+      "description": "Prompt-injection defence, text-to-SQL guardrails, BFF security and AI regression testing, installed together.",
+      "skills": [
+        "llm-prompt-injection-defense",
+        "text-to-sql-guardrails",
+        "bff-security",
+        "ai-regression-testing"
+      ]
     }
   }
 }
