@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: text-to-sql-guardrails
+expected_outcome: |
+  A layered design with code: schema-only prompt per tenant/role, an AST-based guard with table and column allowlists that excludes password_hash, a read-only per-role database identity, Postgres RLS on tenant_id set per request, statement timeout and row cap, results treated as data, and audit logging.

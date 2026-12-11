@@ -13,6 +13,7 @@ needs), ships eval cases, and is installable on its own.
 | Skill | Category | What it does | Install (Claude Code) |
 |---|---|---|---|
 | [`fastapi-production`](skills/fastapi-production/) | development | Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment. | `/plugin install fastapi-production@skill-factory` |
+| [`sql-security`](skills/sql-security/) | security | Prevent SQL injection in app code and safely run SQL you didn't write (LLM text-to-SQL, user queries): AST guard, per-role allowlists, database permissions, RLS and audit. | `/plugin install sql-security@skill-factory` |
 
 <!-- CATALOG:END -->
 

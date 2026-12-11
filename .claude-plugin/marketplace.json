@@ -18,6 +18,27 @@
       "skills": [
         "./skills/fastapi-production"
       ]
+    },
+    {
+      "name": "sql-security",
+      "description": "Prevent SQL injection in app code and safely run SQL you didn't write (LLM text-to-SQL, user queries): AST guard, per-role allowlists, database permissions, RLS and audit.",
+      "version": "1.0.0",
+      "category": "security",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/sql-security"
+      ]
+    },
+    {
+      "name": "all-skills",
+      "description": "Every skill in skill-factory, installed together.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fastapi-production",
+        "./skills/sql-security"
+      ]
     }
   ]
 }
