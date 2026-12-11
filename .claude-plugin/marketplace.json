@@ -1,0 +1,23 @@
+{
+  "name": "skill-factory",
+  "owner": {
+    "name": "JONOE Technologies Ltd"
+  },
+  "metadata": {
+    "description": "Production-grade Claude skills, each with a validator-checked SKILL.md, reference guides and eval cases.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "fastapi-production",
+      "description": "Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment.",
+      "version": "1.0.0",
+      "category": "development",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fastapi-production"
+      ]
+    }
+  ]
+}

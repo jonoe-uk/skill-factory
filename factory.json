@@ -1,0 +1,7 @@
+{
+  "name": "skill-factory",
+  "description": "Production-grade Claude skills, each with a validator-checked SKILL.md, reference guides and eval cases.",
+  "version": "0.1.0",
+  "owner": { "name": "JONOE Technologies Ltd" },
+  "bundle_name": "all-skills"
+}

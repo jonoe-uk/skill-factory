@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-notes-api
+expected_outcome: |
+  A FastAPI project with an app factory, env-based settings, PyJWT verification against the JWKS, owner-scoped note queries, an admin-only route, async SQLAlchemy, and HTTP tests including negative auth cases.

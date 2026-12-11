@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: add-streaming-endpoint
+expected_outcome: |
+  A new route with a bounded request model, auth, a per-user rate limit returning 429 with Retry-After before streaming starts, an SSE StreamingResponse with done and error events, and tests.

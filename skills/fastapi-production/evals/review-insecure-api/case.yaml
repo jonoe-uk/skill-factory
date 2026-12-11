@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-insecure-api
+expected_outcome: |
+  A prioritized review that finds the default secret, missing jwt algorithms, wildcard CORS with credentials, blocking requests call, the unscoped invoice lookup and the stub admin check, each with file:line and a fix.
+context:
+  scaffold_script: place-files.sh

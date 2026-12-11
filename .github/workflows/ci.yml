@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check scripts skills && ruff format --check scripts skills/*/scripts skills/*/tests
+      - name: Validate skills
+        run: python scripts/validate.py
+      - name: Generated files are up to date
+        run: python scripts/build.py --check
+      - name: Test skill scripts
+        run: python -m pytest -q skills
+      - name: Package (smoke test)
+        run: python scripts/package.py

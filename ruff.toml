@@ -1,0 +1,10 @@
+line-length = 130
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "RUF"]
+ignore = ["S101"]
+
+[lint.per-file-ignores]
+"skills/*/tests/*" = ["S105", "S106"]
+"skills/*/evals/*" = ["ALL"]
