@@ -1,0 +1,53 @@
+{
+  "dialect": "postgres",
+  "schema": "public",
+  "max_rows": 200,
+  "tables": {
+    "customers": {
+      "primary_key": "customer_id",
+      "columns": {
+        "customer_id": "INT",
+        "name": "TEXT",
+        "email": "TEXT",
+        "country": "TEXT",
+        "created_at": "TIMESTAMPTZ"
+      }
+    },
+    "orders": {
+      "primary_key": "order_id",
+      "columns": {
+        "order_id": "INT",
+        "customer_id": "INT",
+        "status": "TEXT",
+        "total_amount": "NUMERIC(12,2)",
+        "ordered_at": "TIMESTAMPTZ"
+      }
+    },
+    "payments": {
+      "primary_key": "payment_id",
+      "columns": {
+        "payment_id": "INT",
+        "order_id": "INT",
+        "card_last4": "TEXT",
+        "amount": "NUMERIC(12,2)",
+        "paid_at": "TIMESTAMPTZ"
+      }
+    }
+  },
+  "roles": {
+    "support": {
+      "customers": { "except": ["email"] },
+      "orders": ["order_id", "customer_id", "status", "ordered_at"]
+    },
+    "analyst": {
+      "customers": ["customer_id", "country", "created_at"],
+      "orders": "*"
+    },
+    "finance": {
+      "customers": "*",
+      "orders": "*",
+      "payments": "*"
+    }
+  },
+  "extra_functions": []
+}

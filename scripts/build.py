@@ -37,6 +37,20 @@ def marketplace(cfg: dict, skills: list[Skill]) -> str:
         }
         for s in skills
     ]
+    names = {s.name for s in skills}
+    for bundle, spec in cfg.get("bundles", {}).items():
+        missing = [n for n in spec["skills"] if n not in names]
+        if missing or bundle in names:
+            raise SystemExit(f"bundle {bundle!r}: unknown skills {missing} or name clashes with a skill")
+        plugins.append(
+            {
+                "name": bundle,
+                "description": spec["description"],
+                "source": "./",
+                "strict": False,
+                "skills": [f"./skills/{n}" for n in spec["skills"]],
+            }
+        )
     if len(skills) > 1:
         plugins.append(
             {
@@ -60,6 +74,12 @@ def catalog(cfg: dict, skills: list[Skill]) -> str:
     rows = ["| Skill | Category | What it does | Install (Claude Code) |", "|---|---|---|---|"]
     for s in skills:
         rows.append(f"| [`{s.name}`](skills/{s.name}/) | {s.category} | {s.summary} | `/plugin install {s.name}@{cfg['name']}` |")
+    bundles = cfg.get("bundles", {})
+    if bundles:
+        rows += ["", "**Bundles**", "", "| Bundle | Skills | Install (Claude Code) |", "|---|---|---|"]
+        for bundle, spec in bundles.items():
+            listed = ", ".join(f"`{n}`" for n in spec["skills"])
+            rows.append(f"| `{bundle}` | {listed} | `/plugin install {bundle}@{cfg['name']}` |")
     return "\n".join([START, "", *rows, "", END])
 
 

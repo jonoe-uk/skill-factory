@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-injection-flask
+expected_outcome: |
+  Every query in app.py is parameterized, the dynamic sort uses an allowlist, the LIKE search escapes wildcards with the value as a parameter, and the explanation names each injection point.
+context:
+  scaffold_script: place-files.sh
