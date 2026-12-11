@@ -155,9 +155,14 @@ class SqlGuard:
         rewrite_count_star: bool | None = None,
         max_sql_length: int = 8000,
     ) -> None:
-        self.catalog = {t.lower(): TableDef({c.lower(): ty for c, ty in d.columns.items()},
-                                            d.primary_key.lower() if d.primary_key else None)
-                        for t, d in catalog.items()}  # fmt: skip
+        # Names are compared case-insensitively everywhere, so normalise once here.
+        self.catalog = {
+            t.lower(): TableDef(
+                {c.lower(): ty for c, ty in d.columns.items()},
+                d.primary_key.lower() if d.primary_key else None,
+            )
+            for t, d in catalog.items()
+        }
         self.policies = policies
         self.dialect = dialect
         self.schema = schema.lower()
