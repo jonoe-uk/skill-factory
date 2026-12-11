@@ -12,8 +12,16 @@ needs), ships eval cases, and is installable on its own.
 
 | Skill | Category | What it does | Install (Claude Code) |
 |---|---|---|---|
+| [`database-access-control`](skills/database-access-control/) | security | Least-privilege database roles, column grants and row-level security for PostgreSQL, SQL Server / Fabric and MySQL, with tests that prove they hold. | `/plugin install database-access-control@skill-factory` |
 | [`fastapi-production`](skills/fastapi-production/) | development | Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment. | `/plugin install fastapi-production@skill-factory` |
-| [`sql-security`](skills/sql-security/) | security | Prevent SQL injection in app code and safely run SQL you didn't write (LLM text-to-SQL, user queries): AST guard, per-role allowlists, database permissions, RLS and audit. | `/plugin install sql-security@skill-factory` |
+| [`sql-injection-prevention`](skills/sql-injection-prevention/) | security | Stop SQL injection in application code: parameters in every major driver and ORM, allowlisted identifiers, safe dynamic SQL, and a scanner for string-built queries. | `/plugin install sql-injection-prevention@skill-factory` |
+| [`text-to-sql-guardrails`](skills/text-to-sql-guardrails/) | security | Safely run LLM-generated or user-written SQL: per-role policy, AST guard with column allowlists and row caps, read-only execution, untrusted results and audit. | `/plugin install text-to-sql-guardrails@skill-factory` |
+
+**Bundles**
+
+| Bundle | Skills | Install (Claude Code) |
+|---|---|---|
+| `sql-security` | `sql-injection-prevention`, `text-to-sql-guardrails`, `database-access-control` | `/plugin install sql-security@skill-factory` |
 
 <!-- CATALOG:END -->
 
@@ -26,7 +34,8 @@ needs), ships eval cases, and is installable on its own.
 /plugin install fastapi-production@skill-factory
 ```
 
-Install one skill per command as in the catalogue, or every skill at once with
+Install one skill per command as in the catalogue, a related set with a bundle (such as
+`/plugin install sql-security@skill-factory`), or every skill at once with
 `/plugin install all-skills@skill-factory`. Skills cost almost nothing until used: Claude
 sees only each skill's name and description until a task needs it.
 
@@ -48,7 +57,7 @@ skills/<name>/          one folder per skill
   tests/                tests for the skill's scripts (not packaged)
 template/               skeleton for new skills
 scripts/                factory tooling: new_skill, validate, build, package
-factory.json            marketplace name, owner, version
+factory.json            marketplace name, owner, version, bundles
 .claude-plugin/         marketplace.json (generated)
 ```
 

@@ -1,4 +1,4 @@
-# SQL injection in application code
+# SQL injection prevention by language and library
 
 ## Contents
 - How injection happens

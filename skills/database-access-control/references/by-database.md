@@ -1,4 +1,4 @@
-# Database permissions: least privilege, column grants and row-level security
+# Database access control by database: PostgreSQL, SQL Server / Fabric, MySQL
 
 The database is the layer that holds when application code is wrong. Each application
 and each role connects as its own identity, and that identity can do exactly what the
@@ -110,8 +110,8 @@ DENY SELECT ON dbo.invoices (amount, tax, total) TO query_analyst;
 
 **The `COUNT(*)` trap:** with column-level grants, `SELECT COUNT(*) FROM dbo.invoices`
 needs `SELECT` on *every* column and fails for `query_analyst`. Rewrite it to
-`COUNT(invoice_id)` (a NOT NULL primary key gives the same result). `scripts/sql_guard.py`
-does this automatically for the `tsql` dialect when the policy names a primary key.
+`COUNT(invoice_id)` (a NOT NULL primary key gives the same result). The guard in the text-to-sql-guardrails
+skill does this automatically for the `tsql` dialect when the policy names a primary key.
 
 **Row-level security:**
 

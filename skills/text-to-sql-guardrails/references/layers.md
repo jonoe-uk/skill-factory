@@ -44,8 +44,8 @@ POLICIES = {
 That one table drives:
 1. the **schema text** in the model's prompt (only the role's tables and columns);
 2. the **guard's allowlist** (`scripts/sql_guard.py` takes the same shape as JSON);
-3. the **database grants**, generated from it or checked against it in a test (see
-   `database-permissions.md`).
+3. the **database grants**, generated from it or checked against it in a test (the database-access-control
+   skill covers the grant scripts and that test).
 
 When they're generated from one source, adding a sensitive column can't silently expose it
 in one layer while hiding it in another.
@@ -155,7 +155,7 @@ def run_readonly(sql: str, role: str, max_rows: int) -> Result:
     return Result(columns=[d.name for d in cur.description], rows=rows[:max_rows], truncated=len(rows) > max_rows)
 ```
 
-- **One identity per role**, holding only that role's grants (`database-permissions.md`).
+- **One identity per role**, holding only that role's grants (see the database-access-control skill).
   Connecting as one powerful account and trusting the guard throws away the second layer.
 - **Read-only** at every level available: role grants, read-only transaction, read
   replica, `ApplicationIntent=ReadOnly` for SQL Server.

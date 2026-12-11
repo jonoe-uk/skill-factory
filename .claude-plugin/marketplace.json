@@ -9,6 +9,17 @@
   },
   "plugins": [
     {
+      "name": "database-access-control",
+      "description": "Least-privilege database roles, column grants and row-level security for PostgreSQL, SQL Server / Fabric and MySQL, with tests that prove they hold.",
+      "version": "1.0.0",
+      "category": "security",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/database-access-control"
+      ]
+    },
+    {
       "name": "fastapi-production",
       "description": "Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment.",
       "version": "1.0.0",
@@ -20,14 +31,36 @@
       ]
     },
     {
-      "name": "sql-security",
-      "description": "Prevent SQL injection in app code and safely run SQL you didn't write (LLM text-to-SQL, user queries): AST guard, per-role allowlists, database permissions, RLS and audit.",
+      "name": "sql-injection-prevention",
+      "description": "Stop SQL injection in application code: parameters in every major driver and ORM, allowlisted identifiers, safe dynamic SQL, and a scanner for string-built queries.",
       "version": "1.0.0",
       "category": "security",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/sql-security"
+        "./skills/sql-injection-prevention"
+      ]
+    },
+    {
+      "name": "text-to-sql-guardrails",
+      "description": "Safely run LLM-generated or user-written SQL: per-role policy, AST guard with column allowlists and row caps, read-only execution, untrusted results and audit.",
+      "version": "1.0.0",
+      "category": "security",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/text-to-sql-guardrails"
+      ]
+    },
+    {
+      "name": "sql-security",
+      "description": "SQL injection prevention, text-to-SQL guardrails and database access control, installed together.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/sql-injection-prevention",
+        "./skills/text-to-sql-guardrails",
+        "./skills/database-access-control"
       ]
     },
     {
@@ -36,8 +69,10 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/database-access-control",
         "./skills/fastapi-production",
-        "./skills/sql-security"
+        "./skills/sql-injection-prevention",
+        "./skills/text-to-sql-guardrails"
       ]
     }
   ]

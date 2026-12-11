@@ -1,12 +1,6 @@
-# Testing SQL security controls, and the audit log
+# Testing the guardrails, and the audit log
 
-## Contents
-- What to test at each layer
-- Injection tests for application code
-- Attack corpus for a guard
-- Integration tests against a real database
-- LLM-specific tests
-- Audit log design
+Use a fake model with scripted SQL so tests check your controls, not the model. For tests that connect as each database role, see the database-access-control skill.
 
 ## What to test at each layer
 
@@ -18,38 +12,6 @@
 | Execution | slow query, huge result | timeout and cap work |
 | LLM pipeline | injection in the question and in the data | prompt + guard + summariser rules hold end to end |
 | Audit | every outcome writes one row; update/delete fail | the trail is complete and tamper-resistant |
-
-## Injection tests for application code
-
-Store the payload through the normal API, read it back, and assert it's unchanged and
-nothing else happened:
-
-```python
-PAYLOADS = [
-    "' OR '1'='1",
-    "'; DROP TABLE users; --",
-    "1 UNION SELECT username, password FROM users --",
-    "\\'; SELECT pg_sleep(5); --",
-    "%' AND 1=1 --",
-    "admin'/*",
-    "１' OR '1'='1",  # full-width digit; some normalisers turn it into ASCII
-]
-
-
-@pytest.mark.parametrize("payload", PAYLOADS)
-def test_search_treats_input_as_data(client, payload):
-    r = client.get("/customers", params={"q": payload})
-    assert r.status_code == 200
-    assert r.json() == []  # no rows match the literal string
-    assert client.get("/customers/count").json()["n"] == SEEDED_CUSTOMERS  # nothing dropped
-
-
-def test_sort_rejects_unknown_columns(client):
-    assert client.get("/customers", params={"sort": "name; DROP TABLE x"}).status_code == 422
-```
-
-Also measure response time for the `pg_sleep` payload. A response that takes 5 seconds
-means it ran.
 
 ## Attack corpus for a guard
 
@@ -89,37 +51,6 @@ And these should be **allowed**, with the SQL rewritten:
 | `SELECT a FROM t UNION SELECT a FROM u ORDER BY a` | wrapped, capped, order kept |
 | `WITH c AS (SELECT a FROM t) SELECT COUNT(*) FROM c` | CTE name not treated as a table |
 | `SELECT COUNT(*) FROM t` (tsql, partial column grant) | rewritten to `COUNT(pk)` |
-
-## Integration tests against a real database
-
-Run the database in a container in CI (Postgres, SQL Server and MySQL all have official
-images). Apply the real grant scripts, then:
-
-```python
-@pytest.mark.integration
-def test_analyst_identity_cannot_read_hidden_columns(db):
-    with db.connect_as("svc_query_analyst") as conn:
-        with pytest.raises(PermissionError_for_your_driver):
-            conn.execute("SELECT total FROM invoices")  # guard bypassed on purpose
-
-
-@pytest.mark.integration
-def test_rls_hides_confidential_rows(db):
-    with db.connect_as("svc_query_viewer") as conn:
-        assert conn.execute("SELECT count(*) FROM projects WHERE is_confidential").scalar() == 0
-
-
-@pytest.mark.integration
-def test_read_only_identity_cannot_write(db):
-    with db.connect_as("svc_query_admin") as conn, pytest.raises(Exception):
-        conn.execute("DELETE FROM vendors")
-
-
-@pytest.mark.integration
-def test_statement_timeout(db):
-    with db.connect_as("svc_query_analyst") as conn, pytest.raises(Exception):
-        conn.execute("SELECT pg_sleep(60)")  # role-level statement_timeout fires first
-```
 
 ## LLM-specific tests
 
