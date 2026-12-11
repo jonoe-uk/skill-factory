@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Production-grade Claude skills, each with a validator-checked SKILL.md, reference guides and eval cases.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
