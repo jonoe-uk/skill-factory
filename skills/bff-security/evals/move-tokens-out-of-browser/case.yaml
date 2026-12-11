@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: move-tokens-out-of-browser
+expected_outcome: |
+  The Express server becomes a backend-for-frontend: the Anthropic key moves to a server-only environment variable and LLM calls go through a server route that fixes the model, system prompt and limits; tokens move from localStorage into an httpOnly, Secure, SameSite session cookie; API calls go through an allowlisted proxy route that attaches the bearer token server-side and checks Origin on state-changing requests; and the reflective CORS configuration is removed.
+context:
+  scaffold_script: place-files.sh

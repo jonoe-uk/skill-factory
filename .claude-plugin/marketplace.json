@@ -9,6 +9,28 @@
   },
   "plugins": [
     {
+      "name": "ai-regression-testing",
+      "description": "Regression-test AI features with golden sets: results-based grading, refusal cases, CI pass-rate gates, baselines, flakiness and model comparison.",
+      "version": "1.0.0",
+      "category": "testing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-regression-testing"
+      ]
+    },
+    {
+      "name": "bff-security",
+      "description": "Keep tokens and API keys out of the browser with a backend-for-frontend: httpOnly sessions, an allowlist proxy, CSRF Origin checks, headers, and a probe script.",
+      "version": "1.0.0",
+      "category": "security",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/bff-security"
+      ]
+    },
+    {
       "name": "database-access-control",
       "description": "Least-privilege database roles, column grants and row-level security for PostgreSQL, SQL Server / Fabric and MySQL, with tests that prove they hold.",
       "version": "1.0.0",
@@ -28,6 +50,17 @@
       "strict": false,
       "skills": [
         "./skills/fastapi-production"
+      ]
+    },
+    {
+      "name": "llm-prompt-injection-defense",
+      "description": "Keep untrusted text from taking over LLM features: least-capability design, instruction and data separation, output validation, safe rendering and a canary attack suite.",
+      "version": "1.0.0",
+      "category": "security",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/llm-prompt-injection-defense"
       ]
     },
     {
@@ -64,13 +97,28 @@
       ]
     },
     {
+      "name": "ai-app-security",
+      "description": "Prompt-injection defence, text-to-SQL guardrails, BFF security and AI regression testing, installed together.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/llm-prompt-injection-defense",
+        "./skills/text-to-sql-guardrails",
+        "./skills/bff-security",
+        "./skills/ai-regression-testing"
+      ]
+    },
+    {
       "name": "all-skills",
       "description": "Every skill in skill-factory, installed together.",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/ai-regression-testing",
+        "./skills/bff-security",
         "./skills/database-access-control",
         "./skills/fastapi-production",
+        "./skills/llm-prompt-injection-defense",
         "./skills/sql-injection-prevention",
         "./skills/text-to-sql-guardrails"
       ]
