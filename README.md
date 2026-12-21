@@ -19,6 +19,7 @@ needs), ships eval cases, and is installable on its own.
 | [`llm-prompt-injection-defense`](skills/llm-prompt-injection-defense/) | security | Keep untrusted text from taking over LLM features: least-capability design, instruction and data separation, output validation, safe rendering and a canary attack suite. | `/plugin install llm-prompt-injection-defense@skill-factory` |
 | [`sql-injection-prevention`](skills/sql-injection-prevention/) | security | Stop SQL injection in application code: parameters in every major driver and ORM, allowlisted identifiers, safe dynamic SQL, and a scanner for string-built queries. | `/plugin install sql-injection-prevention@skill-factory` |
 | [`text-to-sql-guardrails`](skills/text-to-sql-guardrails/) | security | Safely run LLM-generated or user-written SQL: per-role policy, AST guard with column allowlists and row caps, read-only execution, untrusted results and audit. | `/plugin install text-to-sql-guardrails@skill-factory` |
+| [`typescript-production`](skills/typescript-production/) | development | Write, extend and review TypeScript to a production standard: strict config, validated boundaries, typed errors, safe async, testing and generated API clients. | `/plugin install typescript-production@skill-factory` |
 
 **Bundles**
 

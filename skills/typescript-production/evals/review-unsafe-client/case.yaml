@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-unsafe-client
+expected_outcome: |
+  A prioritized review that finds the unvalidated cast of the API response, the floating promise in forEach, the fetch with no timeout, the swallowed error, the env var read with a fallback secret, the float money total and the loose tsconfig, each with file:line and a concrete fix.
+context:
+  scaffold_script: place-files.sh
+---
+tags: [skill-creator]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
