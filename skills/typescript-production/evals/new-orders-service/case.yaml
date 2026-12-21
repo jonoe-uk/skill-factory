@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: new-orders-service
+expected_outcome: |
+  A strict TypeScript Fastify service with Zod-validated input and env config, typed errors and a central handler, money in integer minor units, a pricing client with a timeout whose response is validated, parameterised database access, ESLint with type-aware rules, a check script and CI, and tests that include invalid-input and upstream-failure cases.
+---
+tags: [skill-creator]
+max_turns: 30
+timeout_seconds: 900
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

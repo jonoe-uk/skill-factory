@@ -16,6 +16,7 @@ standard: the dozen decisions most tutorials skip, made for you, with the reason
 - **Streaming and background work**: SSE done right, `BackgroundTasks` vs lifespan tasks vs a queue, timeouts
 - **Database**: async SQLAlchemy 2.0, sessions, models, pagination, Alembic, sync drivers
 - **Testing**: HTTP tests with fakes, a token factory, and the negative tests every API needs
+- **Library skills**: `uvx library-skills --claude` to link the skills FastAPI and other libraries ship in their packages, matched to the installed version
 - **Deployment**: `pyproject.toml` with ruff/mypy/pytest, a non-root Dockerfile, workers, health vs readiness, CI
 
 It also ships `scripts/check_fastapi.py`, a dependency-free static checker (stdlib `ast`

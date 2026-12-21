@@ -1,0 +1,1 @@
+set up a typescript node service for orders. fastify is fine. endpoints to create an order (customer id + line items with qty and price), get one order, and list a customer's orders. it calls our pricing service at PRICING_URL to check prices before saving. postgres for storage. add tests and the lint/ci setup.

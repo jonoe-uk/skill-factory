@@ -17,7 +17,7 @@ metadata:
   summary: >-
     Build, extend and review FastAPI services to a production standard: auth, validation,
     security middleware, streaming, async SQLAlchemy, testing and deployment.
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # FastAPI, production standard
@@ -107,6 +107,14 @@ Read only the reference files the task needs. Each one is self-contained.
     secret, and assert on status codes, headers and bodies. Include the negative cases:
     no token, expired token, wrong role, someone else's object, oversized input.
 
+13. **Use the libraries' own skills for library APIs.** FastAPI and some other libraries
+    ship agent skills inside their packages, matched to each release. Run
+    `uvx library-skills --claude` once dependencies are installed: it links them into
+    `.agents/` and `.claude/skills/`, and because they are links into the installed
+    package, upgrading the library updates the skill. Re-run it after adding a library,
+    and commit the links. Library skills win on how that library's API works, since they
+    match the installed version; this skill wins on structure, security and testing rules.
+
 ## Project layout
 
 ```
@@ -143,7 +151,9 @@ from a worker or CLI. Routes translate between HTTP and the service.
 4. Set up `pyproject.toml` with `ruff` (include the `S`, `B`, `ASYNC` rule sets),
    `mypy --strict` with the pydantic plugin, and `pytest` with `asyncio_mode = "auto"`.
    A full example is in `references/deployment.md`.
-5. Write the first tests from `references/testing.md` before adding features.
+5. Manage the environment with `uv` (`uv init`, `uv add`, commit `uv.lock`), then run
+   `uvx library-skills --claude` and commit the links it creates (rule 13).
+6. Write the first tests from `references/testing.md` before adding features.
 
 ## Adding an endpoint
 

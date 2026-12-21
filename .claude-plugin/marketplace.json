@@ -44,7 +44,7 @@
     {
       "name": "fastapi-production",
       "description": "Build, extend and review FastAPI services to a production standard: auth, validation, security middleware, streaming, async SQLAlchemy, testing and deployment.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development",
       "source": "./",
       "strict": false,
@@ -86,6 +86,17 @@
       ]
     },
     {
+      "name": "typescript-production",
+      "description": "Write, extend and review TypeScript to a production standard: strict config, validated boundaries, typed errors, safe async, testing and generated API clients.",
+      "version": "0.1.0",
+      "category": "development",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/typescript-production"
+      ]
+    },
+    {
       "name": "sql-security",
       "description": "SQL injection prevention, text-to-SQL guardrails and database access control, installed together.",
       "source": "./",
@@ -120,7 +131,8 @@
         "./skills/fastapi-production",
         "./skills/llm-prompt-injection-defense",
         "./skills/sql-injection-prevention",
-        "./skills/text-to-sql-guardrails"
+        "./skills/text-to-sql-guardrails",
+        "./skills/typescript-production"
       ]
     }
   ]
